@@ -1,5 +1,5 @@
-import { RANGES } from "../useFilters.js";
-import { CATEGORIES, REGIONS, STATUSES } from "../data.js";
+import { RANGES } from "./useFilters.js";
+import { CATEGORIES, REGIONS, STATUSES } from "./data.js";
 
 export default function FilterBar({ f, showStatus }) {
   return (

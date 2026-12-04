@@ -1,8 +1,8 @@
 import { NavLink, Route, Routes, Link, useLocation } from "react-router-dom";
 import { useEffect } from "react";
-import Overview from "./pages/Overview.jsx";
-import Orders from "./pages/Orders.jsx";
-import OrderDetail from "./pages/OrderDetail.jsx";
+import Overview from "./Overview.jsx";
+import Orders from "./Orders.jsx";
+import OrderDetail from "./OrderDetail.jsx";
 import { useFilters } from "./useFilters.js";
 
 const Icon = ({ d }) => (

@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import FilterBar from "./FilterBar.jsx";
-import { money, fmtDate } from "../data.js";
+import { money, fmtDate } from "./data.js";
 
 const PAGE = 10;
 const COLS = [

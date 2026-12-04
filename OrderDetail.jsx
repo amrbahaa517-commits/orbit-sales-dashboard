@@ -1,5 +1,5 @@
 import { Link, useParams } from "react-router-dom";
-import { ORDERS, money, fmtDate } from "../data.js";
+import { ORDERS, money, fmtDate } from "./data.js";
 
 export default function OrderDetail() {
   const { id } = useParams();

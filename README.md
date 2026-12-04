@@ -14,6 +14,8 @@ Live demo: https://amrbahaa517-commits.github.io/orbit-sales-dashboard/
 ```
 npm install
 npm run dev
-npm run build   # outputs the static site to /docs
+npm run build   # writes index.html, app.js and style.css to the repo root (the Pages site)
 ```
+The repo is flat: `dev.html` is the Vite entry and the build turns it into `index.html`.
+
 Stack: React 18, React Router 6, Vite. No chart library.

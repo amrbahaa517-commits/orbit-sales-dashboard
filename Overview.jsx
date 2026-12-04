@@ -1,9 +1,9 @@
 import { useMemo } from "react";
 import { Link } from "react-router-dom";
 import FilterBar from "./FilterBar.jsx";
-import { AreaChart, Bars, Donut } from "../charts.jsx";
-import { summarize } from "../useFilters.js";
-import { CATEGORIES, REGIONS, TODAY, DAY, money, fmtDate } from "../data.js";
+import { AreaChart, Bars, Donut } from "./charts.jsx";
+import { summarize } from "./useFilters.js";
+import { CATEGORIES, REGIONS, TODAY, DAY, money, fmtDate } from "./data.js";
 
 function delta(cur, prev) {
   if (!prev) return null;

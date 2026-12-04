@@ -1,20 +1,18 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
-// Builds a flat, relative-path bundle into /docs so GitHub Pages can serve it from the repo.
+// The repo is flat. dev.html is the Vite entry; publish.mjs copies the build to the repo root
+// as index.html, app.js and style.css so GitHub Pages can serve the root.
 export default defineConfig({
   base: "./",
   plugins: [react()],
   build: {
-    outDir: "docs",
+    outDir: "_out",
     emptyOutDir: true,
     cssCodeSplit: false,
     rollupOptions: {
-      output: {
-        entryFileNames: "app.js",
-        chunkFileNames: "chunk-[name].js",
-        assetFileNames: "[name][extname]",
-      },
+      input: "dev.html",
+      output: { entryFileNames: "app.js", chunkFileNames: "chunk-[name].js", assetFileNames: "[name][extname]" },
     },
   },
 });
