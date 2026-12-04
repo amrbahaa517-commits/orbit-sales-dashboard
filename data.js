@@ -33,7 +33,7 @@ function build() {
   const r = rng(20261204);
   const out = [];
   for (let i = 0; i < 620; i++) {
-    const age = Math.floor(Math.pow(r(), 0.85) * 365);        // a little more recent weight
+    const age = Math.floor(Math.pow(r(), 1.3) * 365);        // a little more recent weight
     const cat = pick(r, CATEGORIES, CATEGORIES.map((c) => WEIGHT[c]));
     const [lo, hi] = PRICE[cat];
     const season = 1 + 0.25 * Math.sin(((365 - age) / 365) * Math.PI * 2 - 1);

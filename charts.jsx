@@ -1,17 +1,27 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 // Charts are plain SVG/CSS on purpose: no chart library, so the bundle stays small.
 
 export function AreaChart({ points, format }) {
   const [hover, setHover] = useState(null);
-  const W = 640, H = 240, pad = { l: 44, r: 12, t: 14, b: 26 };
+  const box = useRef(null);
+  const [W, setW] = useState(640);
+  // Draw at the real pixel width so text and strokes keep their size on any screen.
+  useEffect(() => {
+    const el = box.current;
+    const ro = new ResizeObserver(() => setW(Math.max(260, Math.round(el.clientWidth))));
+    ro.observe(el);
+    setW(Math.max(260, Math.round(el.clientWidth)));
+    return () => ro.disconnect();
+  }, []);
+  const H = W < 480 ? 210 : 260, pad = { l: 46, r: 14, t: 14, b: 28 };
   const max = Math.max(1, ...points.map((p) => p.y)) * 1.12;
   const x = (i) => pad.l + (points.length < 2 ? 0 : (i / (points.length - 1)) * (W - pad.l - pad.r));
   const y = (v) => pad.t + (1 - v / max) * (H - pad.t - pad.b);
   const line = points.map((p, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(p.y).toFixed(1)}`).join(" ");
   const area = `${line} L${x(points.length - 1).toFixed(1)} ${H - pad.b} L${x(0).toFixed(1)} ${H - pad.b} Z`;
   const ticks = [0, 0.25, 0.5, 0.75, 1].map((t) => t * max / 1.12);
-  const labelEvery = Math.ceil(points.length / 6);
+  const labelEvery = Math.ceil(points.length / (W < 480 ? 4 : 7));
 
   function move(e) {
     const r = e.currentTarget.getBoundingClientRect();
@@ -22,8 +32,8 @@ export function AreaChart({ points, format }) {
   const h = hover != null ? points[hover] : null;
 
   return (
-    <div className="chart">
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Revenue over time" onMouseMove={move} onMouseLeave={() => setHover(null)} onTouchMove={(e) => move(e.touches[0])}>
+    <div className="chart" ref={box}>
+      <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Revenue over time" onMouseMove={move} onMouseLeave={() => setHover(null)} onTouchMove={(e) => move(e.touches[0])}>
         <defs>
           <linearGradient id="ag" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor="#34d3b6" stopOpacity=".38" />
@@ -32,14 +42,14 @@ export function AreaChart({ points, format }) {
         </defs>
         {ticks.map((t, i) => (
           <g key={i}>
-            <line x1={pad.l} x2={W - pad.r} y1={y(t)} y2={y(t)} className="grid" />
+            <line x1={pad.l} x2={W - pad.r} y1={y(t)} y2={y(t)} className="gl" />
             <text x={pad.l - 8} y={y(t) + 4} textAnchor="end" className="axis">{format(t, true)}</text>
           </g>
         ))}
         <path d={area} fill="url(#ag)" />
         <path d={line} className="line" />
         {points.map((p, i) => i % labelEvery === 0 && (
-          <text key={i} x={x(i)} y={H - 6} textAnchor="middle" className="axis">{p.label}</text>
+          <text key={i} x={x(i)} y={H - 6} textAnchor={i === points.length - 1 ? "end" : i === 0 ? "start" : "middle"} className="axis">{p.label}</text>
         ))}
         {h && (
           <g>
@@ -49,7 +59,7 @@ export function AreaChart({ points, format }) {
         )}
       </svg>
       {h && (
-        <div className="tip" style={{ left: `${(x(hover) / W) * 100}%` }}>
+        <div className="tip" style={{ left: Math.min(Math.max(x(hover), 70), W - 70) }}>
           <b>{format(h.y)}</b><span>{h.full}</span>
         </div>
       )}
